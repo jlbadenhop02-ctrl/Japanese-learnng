@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本語を学ぼう – Japanisch lernen</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23bc002d%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Yuji+Syuku&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="paper-overlay" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wave-band top" aria-hidden="true"></div>
+  <div class="header-inner">
+    <div class="kanji-side" aria-hidden="true">
+      <span>日</span><span>本</span><span>語</span>
+    </div>
+    <div class="title-block">
+      <h1 class="brush-title">日本語を学ぼう</h1>
+      <p class="subtitle">Nihongo o manabō — <em>Japanisch lernen, Schritt für Schritt</em></p>
+    </div>
+    <div class="hanko" aria-hidden="true">学習中</div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Bereiche">
+    <button class="tab-btn active" data-tab="home" role="tab" aria-selected="true">
+      <span class="tab-jp">ホーム</span><span class="tab-de">Start</span>
+    </button>
+    <button class="tab-btn" data-tab="hiragana" role="tab" aria-selected="false">
+      <span class="tab-jp">ひらがな</span><span class="tab-de">Hiragana</span>
+    </button>
+    <button class="tab-btn" data-tab="katakana" role="tab" aria-selected="false">
+      <span class="tab-jp">カタカナ</span><span class="tab-de">Katakana</span>
+    </button>
+    <button class="tab-btn" data-tab="vokabeln" role="tab" aria-selected="false">
+      <span class="tab-jp">単語</span><span class="tab-de">Vokabeln</span>
+    </button>
+    <button class="tab-btn" data-tab="phrasen" role="tab" aria-selected="false">
+      <span class="tab-jp">フレーズ</span><span class="tab-de">Phrasen</span>
+    </button>
+  </nav>
+  <div class="wave-band bottom" aria-hidden="true"></div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="tab-panel active">
+    <div class="panel-intro">
+      <h2><span class="deco-line"></span>ようこそ <span class="small">Willkommen</span></h2>
+      <p>Diese App begleitet dich beim Japanischlernen: Übe die beiden Silbenschriften <strong>Hiragana</strong> und <strong>Katakana</strong>, baue deinen <strong>Wortschatz</strong> auf und lerne nützliche <strong>Redewendungen</strong> für den Alltag. Klicke auf ein Zeichen oder eine Karte, um sie dir vorlesen zu lassen (🔊) und als „gelernt“ zu markieren.</p>
+    </div>
+
+    <div class="progress-grid">
+      <article class="progress-card" data-progress-target="hiragana">
+        <h3>ひらがな <span>Hiragana</span></h3>
+        <div class="progress-bar"><div class="progress-fill" id="progress-hiragana"></div></div>
+        <p class="progress-label" id="progress-hiragana-label">0 / 0 gelernt</p>
+      </article>
+      <article class="progress-card" data-progress-target="katakana">
+        <h3>カタカナ <span>Katakana</span></h3>
+        <div class="progress-bar"><div class="progress-fill" id="progress-katakana"></div></div>
+        <p class="progress-label" id="progress-katakana-label">0 / 0 gelernt</p>
+      </article>
+      <article class="progress-card" data-progress-target="vokabeln">
+        <h3>単語 <span>Vokabeln</span></h3>
+        <div class="progress-bar"><div class="progress-fill" id="progress-vokabeln"></div></div>
+        <p class="progress-label" id="progress-vokabeln-label">0 / 0 gelernt</p>
+      </article>
+      <article class="progress-card" data-progress-target="phrasen">
+        <h3>フレーズ <span>Phrasen</span></h3>
+        <div class="progress-bar"><div class="progress-fill" id="progress-phrasen"></div></div>
+        <p class="progress-label" id="progress-phrasen-label">0 / 0 gelernt</p>
+      </article>
+    </div>
+
+    <div class="tip-box">
+      <p><strong>ヒント (Tipp):</strong> Der Ton 🔊 nutzt die Sprachausgabe deines Browsers (Web Speech API). Für die beste Aussprache installiere eine japanische Stimme in deinem Betriebssystem.</p>
+    </div>
+  </section>
+
+  <!-- HIRAGANA -->
+  <section id="hiragana" class="tab-panel">
+    <div class="section-header">
+      <h2><span class="deco-line"></span>ひらがな <span class="small">Hiragana</span></h2>
+      <button class="quiz-btn" data-quiz="hiragana">クイズ starten 🎯</button>
+    </div>
+    <div id="hiragana-container" class="kana-container"></div>
+  </section>
+
+  <!-- KATAKANA -->
+  <section id="katakana" class="tab-panel">
+    <div class="section-header">
+      <h2><span class="deco-line"></span>カタカナ <span class="small">Katakana</span></h2>
+      <button class="quiz-btn" data-quiz="katakana">クイズ starten 🎯</button>
+    </div>
+    <div id="katakana-container" class="kana-container"></div>
+  </section>
+
+  <!-- VOKABELN -->
+  <section id="vokabeln" class="tab-panel">
+    <div class="section-header">
+      <h2><span class="deco-line"></span>単語 <span class="small">Vokabeln</span></h2>
+      <button class="quiz-btn" data-quiz="vokabeln">クイズ starten 🎯</button>
+    </div>
+    <div class="filter-pills" id="vocab-filters"></div>
+    <p class="hint-line">Klicke auf eine Karte, um sie umzudrehen. ✓ markiert „gelernt“.</p>
+    <div class="card-grid" id="vocab-grid"></div>
+  </section>
+
+  <!-- PHRASEN -->
+  <section id="phrasen" class="tab-panel">
+    <div class="section-header">
+      <h2><span class="deco-line"></span>フレーズ <span class="small">Phrasen</span></h2>
+      <button class="quiz-btn" data-quiz="phrasen">クイズ starten 🎯</button>
+    </div>
+    <div class="filter-pills" id="phrase-filters"></div>
+    <div id="phrase-list"></div>
+  </section>
+
+</main>
+
+<div id="quiz-modal" class="modal hidden">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-content">
+    <button class="modal-close" data-close-modal aria-label="Schließen">✕</button>
+    <div id="quiz-body"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wave-band top" aria-hidden="true"></div>
+  <p>頑張ってください！ <span>Viel Erfolg beim Lernen.</span></p>
+</footer>
+
+<script src="data/hiragana.js"></script>
+<script src="data/katakana.js"></script>
+<script src="data/vocab.js"></script>
+<script src="data/phrases.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
